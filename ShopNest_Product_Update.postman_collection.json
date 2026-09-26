@@ -1,0 +1,107 @@
+{
+  "info": {
+    "_postman_id": "7d2f676e-58cb-4f0a-b3fa-111111111111",
+    "name": "ShopNest Product Update",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Update Product JSON",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer YOUR_ADMIN_TOKEN",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Wireless Headphones\",\n  \"description\": \"Updated Bluetooth wireless headphones with noise cancellation\",\n  \"price\": 2499,\n  \"category\": \"Electronics\",\n  \"stock\": 50\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/products/YOUR_PRODUCT_ID",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "products",
+            "YOUR_PRODUCT_ID"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update Product With Image",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer YOUR_ADMIN_TOKEN",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "name",
+              "value": "Wireless Headphones",
+              "type": "text"
+            },
+            {
+              "key": "description",
+              "value": "Updated Bluetooth wireless headphones with image",
+              "type": "text"
+            },
+            {
+              "key": "price",
+              "value": "2499",
+              "type": "text"
+            },
+            {
+              "key": "category",
+              "value": "Electronics",
+              "type": "text"
+            },
+            {
+              "key": "stock",
+              "value": "50",
+              "type": "text"
+            },
+            {
+              "key": "image",
+              "type": "file",
+              "src": ""
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/products/YOUR_PRODUCT_ID",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "products",
+            "YOUR_PRODUCT_ID"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

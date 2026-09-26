@@ -1,0 +1,267 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 28px;
+  padding: 14px 5%;
+  background: #111827;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 26px rgba(15, 23, 42, 0.2);
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+}
+
+.brand-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.navbar-logo {
+  width: 82px;
+  height: 82px;
+  padding: 5px;
+  object-fit: contain;
+  background: #ffffff;
+  border: 2px solid #f97316;
+  border-radius: 50%;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.brand-name {
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.brand-tagline {
+  color: #cbd5e1;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.navbar-links,
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navbar-links {
+  justify-content: center;
+  gap: 24px;
+}
+
+.navbar-links a,
+.login-link,
+.profile-link {
+  position: relative;
+  color: #f8fafc;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 650;
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+
+.navbar-links a {
+  padding: 9px 0;
+}
+
+.navbar-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: #f97316;
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.navbar-links a:hover,
+.navbar-links a.active,
+.login-link:hover,
+.profile-link:hover {
+  color: #f97316;
+}
+
+.navbar-links a:hover::after,
+.navbar-links a.active::after {
+  width: 100%;
+}
+
+.navbar-actions {
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.cart-link,
+.signup-link,
+.admin-link,
+.logout-button {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 750;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.cart-link {
+  position: relative;
+  gap: 8px;
+  padding: 0 13px;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.cart-count {
+  min-width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 6px;
+  color: #111827;
+  background: #f97316;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.signup-link {
+  padding: 0 16px;
+  color: #111827;
+  background: #ffffff;
+  border: 1px solid #ffffff;
+}
+
+.admin-link {
+  padding: 0 15px;
+  color: #111827;
+  background: #facc15;
+  border: 1px solid #facc15;
+}
+
+.logout-button {
+  padding: 0 15px;
+  color: #ffffff;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  font-family: inherit;
+}
+
+.cart-link:hover,
+.logout-button:hover {
+  color: #ffffff;
+  border-color: #f97316;
+  background: rgba(249, 115, 22, 0.14);
+  transform: translateY(-1px);
+}
+
+.signup-link:hover {
+  color: #ffffff;
+  background: #f97316;
+  border-color: #f97316;
+  transform: translateY(-1px);
+}
+
+.admin-link:hover {
+  color: #111827;
+  background: #fde047;
+  border-color: #fde047;
+  transform: translateY(-1px);
+}
+
+.navbar a:focus-visible,
+.logout-button:focus-visible {
+  outline: 3px solid rgba(249, 115, 22, 0.4);
+  outline-offset: 3px;
+}
+
+@media (max-width: 1024px) {
+  .navbar {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 16px;
+    padding: 14px 24px;
+  }
+
+  .navbar-links {
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
+
+  .navbar-actions {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .brand-link {
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+  }
+
+  .navbar-logo {
+    width: 72px;
+    height: 72px;
+  }
+
+  .brand-name {
+    font-size: 22px;
+  }
+
+  .brand-tagline {
+    font-size: 11px;
+  }
+
+  .navbar-links {
+    gap: 16px;
+  }
+
+  .navbar-links a,
+  .login-link,
+  .profile-link {
+    font-size: 14px;
+  }
+
+  .cart-link,
+  .signup-link,
+  .admin-link,
+  .logout-button {
+    min-height: 38px;
+    font-size: 13px;
+  }
+}
